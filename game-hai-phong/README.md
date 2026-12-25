@@ -6,6 +6,8 @@ Game cho ba mẹ của CES: Phòng 1 nhận ra khí chất của con (9 món đ�
 - Bản cho người thử, có nút "Đi nhanh": thêm `#thu` vào cuối đường dẫn.
 - Toàn bộ game nằm trong `index.html`; tranh ở `tranh/`, sao chép từ kho nhân vật và cảnh của CES. Nhạc và tiếng động do mã tạo ra, không có tệp âm thanh.
 - Lời thoại Phòng 2 ở biến `STO`, câu hỏi Phòng 1 ở biến `Q`.
-- Tên bé và tiến độ chỉ lưu trên máy người chơi (localStorage), không gửi đi đâu.
+- Tên bé, câu trả lời về con và tiến độ chỉ lưu trên máy người chơi (localStorage), không gửi đi đâu.
+- Game đếm ẩn danh các màn đã mở và hai câu góp ý (hàm `ev`), để biết chỗ nào khó chơi. Người chơi tắt được ở màn bìa. Mở với `#thu` thì không đếm.
+- `phien-ban.txt` phải trùng với `VER` trong `index.html`; đổi cả hai mỗi lần sửa thì máy người chơi tự tải bản mới.
 - Kết quả khí chất là gợi ý tự soạn, chưa kiểm định, không phải chẩn đoán.
 - Trang đang đặt `noindex` để chưa hiện trên Google trong lúc chơi thử.
