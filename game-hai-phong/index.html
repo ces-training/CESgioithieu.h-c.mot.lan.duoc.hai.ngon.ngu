@@ -2,6 +2,8 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Jr+GJQKYuKkP/zICcf/RkV73TxEDLJ8TD1oGsAsjXuw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://zmqtpwutkbuudvashvcs.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Game cho ba mẹ của CES Vietnam: nhận ra khí chất của con và thử lại bốn buổi tối ở nhà.">
 <meta name="robots" content="noindex">
@@ -640,7 +642,7 @@ const gui=()=>{if(!hang.length||!dem())return hang=[];const e=hang.splice(0,40);
 const ev=(e,g=null,m=null)=>{if(e!='ket'&&e!='roi'){if(e==man&&g==null)return;if(!/^(gy|tuan)/.test(e)){man=e;kep=''}}hang.push({e,l:nDone()+1,g,m});if(hang.length>14)gui()};
 setInterval(gui,6000);addEventListener('pagehide',()=>{if(man){hang.push({e:'roi',l:nDone()+1,g:Math.min(9999,Math.round((Date.now()-t00)/1000)),m:man})}gui()});
 /* ba phép thử nhỏ; máy tự nghiêng về nhánh giúp nhiều nhà đi tiếp hơn (lấy mẫu Thompson, luôn chừa 10% để thử) */
-const VER='1225.2323',THU={mo:['du','ngan'],nhip:['vua','nhanh'],hen:['dem','hua']},NHB={mo:'du',nhip:'vua',hen:'dem'};
+const VER='1226.0032',THU={mo:['du','ngan'],nhip:['vua','nhanh'],hen:['dem','hua']},NHB={mo:'du',nhip:'vua',hen:'dem'};
 const gam=k=>{let x=0;for(let i=0;i<k;i++)x-=Math.log(1-Math.random());return x},beta=(a,b)=>{if(a+b>160){const m=a/(a+b),sd=Math.sqrt(m*(1-m)/(a+b));return m+sd*Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.283*Math.random())}const x=gam(a);return x/(x+gam(b))};
 async function chia(){let cu={},D={};try{cu=JSON.parse(LS('ces-game-nhanh')||'{}')}catch(e){}if(dem())try{const r=await fetch(DB.u+'game_hp_chia',{method:'POST',headers:{apikey:DB.k,'Content-Type':'application/json'},body:'{}'});if(r.ok)D=await r.json()}catch(e){}
  for(const t in THU){const A=THU[t],kh=D.khoa?.[t];if(A.includes(kh)){NHB[t]=kh;continue}if(A.includes(cu[t])){NHB[t]=cu[t];continue}if(!dem())continue;if(Math.random()<.1){NHB[t]=A[Math.random()*A.length|0];continue}let b=-1;for(const n of A){const d=D.dem?.[t]?.[n]||{n:0,k:0},x=beta(1+Math.min(d.k,d.n),1+Math.max(0,d.n-d.k));if(x>b){b=x;NHB[t]=n}}}

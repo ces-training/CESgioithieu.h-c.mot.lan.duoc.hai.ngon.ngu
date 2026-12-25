@@ -8,6 +8,8 @@ Game cho ba mẹ của CES: Phòng 1 nhận ra khí chất của con (9 món đ�
 - Lời thoại Phòng 2 ở biến `STO`, câu hỏi Phòng 1 ở biến `Q`.
 - Tên bé, câu trả lời về con và tiến độ chỉ lưu trên máy người chơi (localStorage), không gửi đi đâu.
 - Game đếm ẩn danh các màn đã mở và hai câu góp ý (hàm `ev`), để biết chỗ nào khó chơi. Người chơi tắt được ở màn bìa. Mở với `#thu` thì không đếm.
+- Bảo mật: thẻ Content-Security-Policy ở đầu trang chỉ cho đúng đoạn mã của game chạy (dấu sha256) và chỉ cho gửi về kho đếm ẩn danh. Sửa mã trong `index.html` bằng tay thì phải tính lại dấu, nếu không game không chạy.
+- Không thêm ô hỏi số điện thoại, email vào game. Ba mẹ muốn liên hệ thì nhắn page.
 - `phien-ban.txt` phải trùng với `VER` trong `index.html`; đổi cả hai mỗi lần sửa thì máy người chơi tự tải bản mới.
 - Kết quả khí chất là gợi ý tự soạn, chưa kiểm định, không phải chẩn đoán.
 - Trang đang đặt `noindex` để chưa hiện trên Google trong lúc chơi thử.
