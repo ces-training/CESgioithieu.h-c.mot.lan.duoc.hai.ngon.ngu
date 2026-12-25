@@ -164,6 +164,9 @@ html{font-size:clamp(16px,max(min(2.25vw,3.2vh),min(2.7vw,1.9vh)),34px)}
 .stk i{position:absolute;inset:0;border-radius:inherit}
 .stk[data-cue] i{animation:glow 1.5s infinite}
 .stk.off{pointer-events:none;animation:peel 1.5s forwards cubic-bezier(.4,0,.8,.6)}
+.stk.wait{opacity:0}.stk.land{animation:land .42s cubic-bezier(.3,1.5,.6,1)}@keyframes land{from{scale:2.3;opacity:0}}
+.stk[data-cue]{animation:lift 1.9s infinite;transform-origin:0 0}@keyframes lift{0%,45%,100%{rotate:0deg}65%{rotate:-7deg;scale:1.05}80%{rotate:-4deg}}
+.stk em{position:absolute;left:-1rem;top:calc(100% + .5rem);white-space:nowrap;font:700 1rem/1 "Baloo 2",sans-serif;background:var(--sun);color:#2a1630;border-radius:9rem;padding:.45rem .8rem}
 @keyframes peel{0%{opacity:1}22%{rotate:-16deg;scale:1.16;opacity:1}100%{rotate:70deg;translate:-7rem 90vh;opacity:0}}
 .rt{position:absolute;z-index:3;left:max(1rem,5vw);right:max(1rem,5vw);top:58%;bottom:0;overflow-y:auto;align-content:start;display:grid;gap:.8rem;text-align:center;justify-items:center;padding-bottom:calc(1.4rem + env(safe-area-inset-bottom,0px))}
 .rt.fin{top:49%;gap:.45rem}
@@ -636,6 +639,8 @@ const MINI=[[['doxet','binhthuong'],['binhthuong','haohuc'],['haohuc']],[['binht
 const NH=[['Nhát','Khó đoán','Nghịch, hư'],['Vô tâm','Sáng nắng chiều mưa','Mít ướt'],['Lười','Phải nhắc mới làm','Khỏi phải lo']];
 const THAT=[['Con đang nhìn thật kỹ, thấy an toàn rồi con mới bước.','Con đổi nhịp theo việc trước mặt: nhanh khi thích, chậm khi lạ.','Người con phải chạy trước, rồi con mới ngồi yên được.'],['Con buồn mà ít nói ra. Con chờ có người hỏi.','Con chỉ cần một câu đúng lúc là dịu lại.','Con cảm được rất nhiều, và chưa biết cách tự dịu lại.'],['Việc này đang to quá với con. Nhỏ lại một chút là con làm được.','Con cần biết khi nào thì xong, rồi con sẽ làm.','Con cũng mệt, vì lúc nào con cũng cố cho đúng.']];
 const DUNG=[['nhìn thật kỹ <b>rồi mới bước</b>','lúc chạy lúc lặng, <b>tuỳ việc trước mặt</b>','vui là vui <b>bằng cả người</b>'],['buồn <b>mà ít nói ra</b>','buồn thì cần <b>một người ngồi cạnh</b>','thương hết lòng, <b>buồn cũng hết lòng</b>'],['đang tập đi <b>từng bước nhỏ</b>','làm được <b>khi biết lúc nào xong</b>','đã làm <b>là làm tới cùng</b>']];
+/* câu người lớn hay buột miệng, mỗi câu thành một mảnh giấy */
+const LOI=[['Cháu nó nhát lắm.','Chẳng biết đâu mà lần với con.','Nghịch thế này ai mà chịu được!'],['Nói gì mặt cũng cứ trơ ra.','Lúc thế này, lúc thế khác.','Có tí thế mà cũng khóc!'],['Có mấy bài mà cũng lười!','Nhắc mãi mới chịu làm.','Đứa này thì khỏi phải lo.']];
 let rv=null;const STK=[[-128,196,-9],[168,612,7],[-146,700,-5]],kc=cv(746,900),kx2=kc.getContext('2d');
 /* khoảnh khắc ba mẹ đã kể, khớp nhất với nét này */
 const evi=t=>{const lv=G.tr[t],a=[0,1,2].map(j=>G.pt[t*3+j]??1);let j=a.indexOf(lv);if(j<0)j=0;return[t*3+j,a[j]]};
@@ -659,10 +664,15 @@ function drawRv(dt){const c=rv.c.getContext('2d'),q=Math.min(2,devicePixelRatio|
  over.querySelectorAll('.stk:not(.off)').forEach(b=>{const[x,y,a]=STK[+b.dataset.i];b.style.transform=`translate(${m.kx+x*m.k}px,${m.top+y*m.k+rv.P.drop*9*m.k}px) rotate(${a+Math.sin(now*1.6+x)*1.4}deg)`})}
 const strip=s=>s.replace(/<[^>]+>/g,'');
 function song(skip){where('Chân dung của con',1,1);play(null);const fresh=()=>({c:$('#rv'),l:.05,tl:.05,f:0,tf:0,b:[0,0,0],tb:[0,0,0],o:Array(9).fill(0),to:Array(9).fill(0),P:{...EMO.nganngan},V:zero(),e:'nganngan',n:0});
- sheet(`<canvas id="rv" role="img" aria-label="${th('Chân dung của {t}')}"></canvas>${skip?'':[0,1,2].map(i=>`<button class="stk" data-i="${i}"><i></i>${NH[i][G.tr[i]]}</button>`).join('')}<div class="rt" id="rt" aria-live="polite"></div>`,async o=>{rv=fresh();const id=++run,rt=$('#rt');if(skip)return ngang(id,1);
-  sfx.heart();setTimeout(sfx.heart,1500);rt.innerHTML=`<h2>${th('Người lớn hay dán lên {t} những chữ này.')}</h2><p class="ev" style="animation-delay:1.4s">Chạm vào từng mảnh giấy để gỡ khỏi người con.</p>`;await wait(1.8,id);
-  o.querySelectorAll('.stk').forEach(b=>{b.setAttribute('data-cue','');b.onclick=()=>peel(b,o)})},0,'rvo')}
-async function peel(b,o){if(!rv||rv.busy)return;rv.busy=1;const id=++run,i=+b.dataset.i,lv=G.tr[i],rt=$('#rt');audio();touch();b.removeAttribute('data-cue');b.classList.add('off');sfx.rip();rv.n++;rv.tl=[.05,.3,.58,.85][rv.n];rv.e=['','nguoclen','binhthuong','nhenhom'][rv.n];rv.tb[i]=1;mus.lv=G.tr;if(rv.n==1){mus.on={drum:0,harp:0,wood:0};mus.on[['drum','harp','wood'][i]]=1;play('cua_con',{b:0})}else mus.on[['drum','harp','wood'][i]]=1;
+ sheet(`<canvas id="rv" role="img" aria-label="${th('Chân dung của {t}')}"></canvas>${skip?'':[0,1,2].map(i=>`<button class="stk wait" disabled data-i="${i}"><i></i>${NH[i][G.tr[i]]}</button>`).join('')}<div class="rt" id="rt" aria-live="polite"></div>`,async o=>{rv=fresh();const id=++run,rt=$('#rt');if(skip)return ngang(id,1);
+  /* con đang vui; từng câu buột miệng rơi xuống thành nhãn, con tối dần; rồi mới nhờ ba mẹ gỡ */
+  Object.assign(rv,{l:.8,tl:.8,e:'haohuc',P:{...EMO.haohuc}});play('lang');rt.innerHTML=`<h2>${th('Đây là {t}.')}</h2>`;await wait(2.2,id);play(null);
+  for(const i of[0,1,2]){rt.innerHTML=`<p class="no">Có lúc người lớn buột miệng:</p><h2>“${LOI[i][G.tr[i]]}”</h2>`;await wait(1.7,id);const b=o.querySelector(`.stk[data-i="${i}"]`);b.classList.replace('wait','land');sfx.thud(.55);rv.e='ngongac';rv.tl=[.5,.25,.05][i];rv.V.drop+=9;await wait(.5,id);rv.e=['doxet','butrut','nganngan'][i];await wait(1,id)}
+  sfx.heart();setTimeout(sfx.heart,1100);rt.innerHTML=`<p class="no">Nghe nhiều, con nghĩ:</p><p class="kid">“Chắc con là như thế thật.”</p>`;await wait(3,id);
+  rt.innerHTML=`<h2>${th('{M} gỡ những chữ này xuống giúp con nhé.')}</h2><p class="ev">Chạm vào từng mảnh giấy.</p>`;
+  const L=[...o.querySelectorAll('.stk')];L.forEach(b=>{b.disabled=false;b.classList.remove('land');b.onclick=b.onpointerup=()=>peel(b,o)});L[0].setAttribute('data-cue','');L[0].insertAdjacentHTML('beforeend','<em>Chạm để gỡ</em>');idle=performance.now()-1500;
+  await wait(9,id);if(rv&&!rv.n){sfx.heart();rt.innerHTML=`<p class="kid">${th('“{M} ơi, gỡ giúp con với.”')}</p><p class="ev">Chạm vào từng mảnh giấy.</p>`}},0,'rvo')}
+async function peel(b,o){if(!rv||rv.busy||b.classList.contains('off'))return;rv.busy=1;const id=++run,i=+b.dataset.i,lv=G.tr[i],rt=$('#rt');audio();touch();b.removeAttribute('data-cue');b.querySelector('em')?.remove();b.classList.add('off');o.querySelectorAll('.stk:not(.off)').forEach(x=>x.setAttribute('data-cue',''));sfx.rip();rv.n++;rv.tl=[.05,.3,.58,.85][rv.n];rv.e=['','nguoclen','binhthuong','nhenhom'][rv.n];rv.tb[i]=1;mus.lv=G.tr;if(rv.n==1){mus.on={drum:0,harp:0,wood:0};mus.on[['drum','harp','wood'][i]]=1;play('cua_con',{b:0})}else mus.on[['drum','harp','wood'][i]]=1;
  const[qi,qk]=evi(i),nx=NH[i][lv];rt.innerHTML=`<p class="no" style="animation-delay:.5s">Không hẳn là <s>${nx.toLowerCase()}</s>. Có thể là:</p><h2 style="animation-delay:.9s">${THAT[i][lv]}</h2><p class="ev" style="animation-delay:1.7s">Ba mẹ vừa kể: “${Q[qi].t}: ${th(Q[qi].o[qk]).replace(/^./,x=>x.toLowerCase())}.”</p><canvas style="animation-delay:1.7s" aria-hidden="true"></canvas>`;acts=[{c:rt.querySelector('canvas'),i:qi,k:qk,t0:now,P:{...Z},V:zero(),full:1}];
  await wait(2.4,id);rv.busy=0;if(rv.n<3){idle=performance.now()+1500;return}
  await wait(1,id);const n=document.createElement('button');n.className='b main';n.dataset.cue='';n.textContent='Nhìn lại con một lần nữa';rt.append(n);n.onclick=()=>{sfx.tap();ngang(++run)}}
