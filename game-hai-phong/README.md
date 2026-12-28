@@ -1,13 +1,13 @@
 # Game hai phòng (bản chơi thử)
 
-Game cho ba mẹ của CES: Phòng 1 nhận ra khí chất của con (9 món đồ), Phòng 2 thử lại 4 câu chuyện, mỗi chuyện 3 cảnh. Chơi 1 đến 4 lượt.
+Game cho ba mẹ của CES: Phòng 1 nhận ra khí chất của con (9 món đồ, tuổi 3–7; tuổi 8–10 và 11–15 có 12 khoảnh khắc riêng, tranh ở `tranh/lon/`), Phòng 2 thử lại 4 câu chuyện, mỗi chuyện 3 cảnh. Chơi 1 đến 4 lượt.
 
 - Chơi: https://ces-training.github.io/CESgioithieu.h-c.mot.lan.duoc.hai.ngon.ngu/game-hai-phong/
 - Bản cho người thử, có nút "Đi nhanh": thêm `#thu` vào cuối đường dẫn.
 - Toàn bộ game nằm trong `index.html`; tranh ở `tranh/`, sao chép từ kho nhân vật và cảnh của CES. Nhạc và tiếng động do mã tạo ra. Câu mở đầu và lời giới thiệu ở `tieng/`, đọc bằng giọng máy VieNeu-TTS (giấy phép Apache 2.0).
 - Lời thoại Phòng 2 ở biến `STO`, câu hỏi Phòng 1 ở biến `Q`.
 - Tên bé, câu trả lời về con và tiến độ chỉ lưu trên máy người chơi (localStorage), không gửi đi đâu.
-- Game đếm ẩn danh các màn đã mở và hai câu góp ý (hàm `ev`), để biết chỗ nào khó chơi. Người chơi tắt được ở màn bìa. Mở với `#thu` thì không đếm.
+- Game đếm ẩn danh nhóm tuổi đã chọn, các màn đã mở và hai câu góp ý (hàm `ev`), để biết chỗ nào khó chơi. Người chơi tắt được ở màn bìa. Mở với `#thu` thì không đếm.
 - Bảo mật: thẻ Content-Security-Policy ở đầu trang chỉ cho đúng đoạn mã của game chạy (dấu sha256) và chỉ cho gửi về kho đếm ẩn danh. Sửa mã trong `index.html` bằng tay thì phải tính lại dấu, nếu không game không chạy.
 - `goi-hoc/`: trang gói học. Game chỉ mời sang đây khi mở bằng `#khach` (đóng vai khách) hoặc `#thu` (người thử, có nút "Đi nhanh"), cho tới khi có tài khoản nhận tiền thật.
 - Không thêm ô hỏi số điện thoại, email vào game. Ba mẹ muốn liên hệ thì nhắn page.
