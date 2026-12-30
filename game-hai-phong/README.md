@@ -15,3 +15,4 @@ Game cho ba mẹ của CES: Phòng 1 nhận ra khí chất của con (9 món đ�
 - `phien-ban.txt` phải trùng với `VER` trong `index.html`; đổi cả hai mỗi lần sửa thì máy người chơi tự tải bản mới.
 - Kết quả khí chất là gợi ý tự soạn, chưa kiểm định, không phải chẩn đoán.
 - Trang đang đặt `noindex` để chưa hiện trên Google trong lúc chơi thử.
+- `hieu-con-3-phut/`: trang hỏi nhanh cho ba mẹ có con 4–10 tuổi (không phải game), dùng để gửi mời ba mẹ. Trang không lưu, không tự gửi câu trả lời; ba mẹ tự bấm gửi tấm thẻ qua Messenger. Ảnh `chia-se.jpg` là ảnh hiện khi dán link lên Facebook, Zalo.
