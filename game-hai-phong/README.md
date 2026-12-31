@@ -16,3 +16,4 @@ Game cho ba mẹ của CES: Phòng 1 nhận ra khí chất của con (9 món đ�
 - Kết quả khí chất là gợi ý tự soạn, chưa kiểm định, không phải chẩn đoán.
 - Trang đang đặt `noindex` để chưa hiện trên Google trong lúc chơi thử.
 - `hieu-con-3-phut/`: trang hỏi nhanh cho ba mẹ có con 4–10 tuổi (không phải game), dùng để gửi mời ba mẹ. Trang không lưu, không tự gửi câu trả lời; ba mẹ tự bấm gửi tấm thẻ qua Messenger. Ảnh `chia-se.jpg` là ảnh hiện khi dán link lên Facebook, Zalo.
+- `khi-chat-cua-con/`: bài hỏi khoảng 1 phút, ba trang (hai trang hỏi, trang ba là bản đồ khí chất và ô xin sách PDF). Chỉ khi ba mẹ đánh dấu đồng ý và bấm nhận sách thì trang mới gửi tên, Zalo, nhóm tuổi, điều đang vướng, kết quả các nét về kho `game_hp.xin_sach`. Thêm `?k=a1` vào link để biết khách từ nhóm nào.
