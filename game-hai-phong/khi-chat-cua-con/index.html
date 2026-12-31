@@ -2,7 +2,7 @@
 <html lang="vi" translate="no">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g2SxTaQd+yF7nYuukS1jCUC8VGRDiBJoLiOEmYLoReI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://zmqtpwutkbuudvashvcs.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-auT7HY57Pg8W57kK0d9jov+fS/jwolOxdHkugCBs10Y='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://zmqtpwutkbuudvashvcs.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Khoảng 1 phút, miễn phí: xem bản đồ khí chất của con và biết nên bắt đầu từ đâu. Dành cho ba mẹ có con 4–10 tuổi.">
@@ -75,8 +75,7 @@ header .tr{display:block;height:auto;width:min(62%,16rem);justify-self:center}.b
 <div id="tien"><div class="in"><span id="so">Trang 1/3</span><div id="vach" aria-hidden="true"><i></i><i></i><i></i></div></div></div>
 <main id="m"><div class="trang in" id="t1"></div><div class="trang in" id="t2" hidden></div><div class="trang in" id="t3" hidden></div></main>
 <footer><div class="in"><p>Đây là gợi ý để hiểu con, không phải chẩn đoán.</p>
-<details><summary>Các gợi ý này dựa vào đâu?</summary><p>Các nét của con dựa theo nghiên cứu khí chất của giáo sư Mary Rothbart và cộng sự: <a target="_blank" rel="noopener" href="https://research.bowdoin.edu/rothbart-temperament-questionnaires/files/2016/09/CBQ_paper.pdf">bài gốc năm 2001 về trẻ 3–7 tuổi</a> và <a target="_blank" rel="noopener" href="https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-temperament-in-middle-childhood-questionnaire/">bộ câu hỏi cho trẻ 7–10 tuổi</a> (tiếng Anh). Câu hỏi và lời gợi ý do một nhóm giáo viên soạn, chưa qua kiểm định. Mỗi nét chỉ có hai, ba câu hỏi, và con còn đổi nhiều khi lớn. Kết quả không đo trí thông minh, không đoán năng khiếu hay nghề nghiệp.</p></details>
-<details id="rt"><summary>Thông tin của ba mẹ đi đâu?</summary><p>Câu trả lời nằm trên máy của ba mẹ, đóng trang là mất. Chỉ khi ba mẹ đánh dấu đồng ý và bấm nhận sách, trang mới gửi đi: tên, số Zalo, nhóm tuổi của con, điều đang vướng và kết quả các nét. Điều ba mẹ tự viết không gửi đi.</p><p>Người nhận và lưu: Học viện đa ngữ Anh – Trung CES, hotline 0974 840 845. Dùng để gửi sách, và để tư vấn nếu ba mẹ chọn thêm. Không bán, không chuyển cho nơi khác. Lưu nhiều nhất 12 tháng. Ba mẹ muốn xem, sửa hay xoá thì gọi hotline, hoặc nhắn “Xoá” vào Zalo gửi sách.</p></details></div></footer>
+<details><summary>Các gợi ý này dựa vào đâu?</summary><p>Các nét của con dựa theo nghiên cứu khí chất của giáo sư Mary Rothbart và cộng sự: <a target="_blank" rel="noopener" href="https://research.bowdoin.edu/rothbart-temperament-questionnaires/files/2016/09/CBQ_paper.pdf">bài gốc năm 2001 về trẻ 3–7 tuổi</a> và <a target="_blank" rel="noopener" href="https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-temperament-in-middle-childhood-questionnaire/">bộ câu hỏi cho trẻ 7–10 tuổi</a> (tiếng Anh).</p></details></div></footer>
 <script>document.documentElement.lang='vi';document.documentElement.translate=false;{
 const ND={
 8:{tuoi:'8–10',mau:'#86c0d1',hook:['Hai năm trước, con khóc to và {m} biết là con buồn.','Bây giờ con im.','Con vẫn là con. Chỉ là cách nói đã khác.'],
@@ -248,7 +247,7 @@ const form=()=>`<div class="sach" id="nhan"><div class="dau2"><img src="${BIA[n8
  <div id="fo" style="display:grid;gap:1rem"><div class="hai2"><label for="ten">Tên ba mẹ<input type="text" id="ten" maxlength="40" autocomplete="name"></label><label for="zalo">Số Zalo để nhận sách<input type="tel" id="zalo" maxlength="20" autocomplete="tel" placeholder="09…"></label></div>
  <label class="ck"><input type="checkbox" id="dy"><span>Tôi đồng ý cho Học viện đa ngữ CES lưu tên, số Zalo và kết quả này để gửi sách cho tôi.</span></label>
  <label class="ck"><input type="checkbox" id="tv"><span>Tôi muốn nhận thêm tư vấn nuôi dạy con và thông tin lớp học, nhiều nhất 2 tin mỗi tháng. Không chọn vẫn nhận sách.</span></label>
- <p class="loi" id="loi" role="alert"></p><button type="button" class="b" id="gui">Nhận sách miễn phí</button><p class="nho">Nhắn “Dừng” là thôi. <a href="#rt" id="xemrt">Thông tin của ba mẹ đi đâu?</a></p></div><div id="ok" class="xong" role="status" hidden></div></div>`;
+ <p class="loi" id="loi" role="alert"></p><button type="button" class="b" id="gui">Nhận sách miễn phí</button><p class="nho">Lưu nhiều nhất 12 tháng. Nhắn “Dừng” hoặc “Xoá” vào Zalo gửi sách để ngừng nhận tin hoặc xoá thông tin.</p></div><div id="ok" class="xong" role="status" hidden></div></div>`;
 /* --- chuyển trang --- */
 function toi(t){S.tr=t;if(t==1)ve1();if(t==2)ve2();if(t==3)ve3();[1,2,3].forEach(i=>$('#t'+i).hidden=i!=t);$('#dau').hidden=t!=1;$('#so').textContent=t==3?'Kết quả':`Trang ${t}/3`;$$('#vach i').forEach((e,i)=>e.className=i<t?'r':'');const h=$('#t'+t+' h2');if(t==1)$('#tien').scrollIntoView({block:'start',behavior:'instant'});else scrollTo({top:0,behavior:'instant'});h?.focus({preventScroll:true})}
 const thieu=t=>$$('#t'+t+' fieldset').filter(f=>gt(f.dataset.f)==null);
@@ -266,7 +265,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b
  if(D.toi){const t=+D.toi;if(t>S.tr){const T=thieu(S.tr);if(T.length){T.forEach(f=>f.classList.add('thieu'));$('#t'+S.tr+' .loi').textContent=`Còn ${T.length} câu chưa trả lời. Không có đáp án nào giống con thì ba mẹ viết vài chữ vào ô trống.`;T[0].scrollIntoView({block:'center'});return}}if(S.tr==3){S.tuoi=S.lo=null;S.a={};S.t={};S.ov={};S.x=''}toi(t);return}
  if(D.doi){const g=+D.doi,x=b.nextElementSibling;x.hidden=!x.hidden;x.innerHTML='<p><b>Câu nào giống con hơn?</b></p>'+[0,1,2].map(k=>`<button type="button" class="o" role="radio" data-lv="${k}" data-g="${g}" aria-checked="${LV(g)===k}">Con ${A_[g][k]}</button>`).join('');return}
  if(D.lv){S.ov[D.g]=+D.lv;ve3();const c=$$('#t3 .net').find(c=>$('[data-doi]',c).dataset.doi==D.g);c.open=true;c.scrollIntoView({block:'start'});return}
- if(b.id=='gui')gui();if(b.id=='xemrt')$('#rt').open=true});
+ if(b.id=='gui')gui();});
 document.addEventListener('input',e=>{if(e.target.id=='viet')S.x=e.target.value;const k=e.target.dataset.t;if(k){const v=e.target.value,co=v.trim().length>1,f=e.target.closest('fieldset');S.t[k]=v;
  /* viết vào ô trống thì bỏ đáp án đã chọn; xoá hết chữ thì câu này coi như chưa trả lời */
  if(co||gt(k)==='x'){const g=co?'x':null;if(k=='lo')S.lo=g;else{S.a[k]=g;S.ov={}}$$('[role=radio]',f).forEach(o=>o.setAttribute('aria-checked',false))}if(co)f.classList.remove('thieu')}});
